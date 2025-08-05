@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engineering Colleges in Jaipur</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Make sure 'rajasthan.jpg' exists in your project folder for the background -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="mascot-container">
+  <img id="mascot-img" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f916.svg" alt="Mascot: Friendly Robot" />
+  <div id="mascot-bubble"><span id="mascot-dialogue"></span></div>
+</div>
+  <header>
+    <nav class="navbar">
+      <div class="nav-brand">
+        <h1>Jaipur Engineering Colleges</h1>
+        <button class="nav-toggle" aria-label="Toggle navigation">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+      <div class="menu collapsible">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#colleges" class="nav-link">Colleges</a>
+        <a href="#help" class="nav-link">Help</a>
+        <a href="#signin" class="nav-link">Sign In</a>
+      </div>
+      <input type="text" id="searchInput" placeholder="Search colleges..." style="display:none;">
+    </nav>
+  </header>
+
+  <main id="home" class="hero-section">
+    <div class="hero-content">
+      <h2>Find the Best Engineering Colleges in Jaipur</h2>
+      <p>Discover, compare, and explore top engineering colleges in Jaipur with ease. Use our smart search, get details, and visit official websites—all in one place!</p>
+      <button id="exploreBtn" class="cta-btn">Explore Colleges</button>
+      <div class="hero-anim"></div>
+    </div>
+  </main>
+  <section id="colleges-section" style="display:none;">
+    <input type="text" id="searchInputMain" placeholder="Search colleges..." class="search-main">
+    <section id="colleges" class="college-container"></section>
+  </section>
+  <section id="help" style="display:none; margin:2rem auto; max-width:600px; border-radius:12px; padding:2rem;">
+    <h2>Help</h2>
+    <p>Use the search bar to find engineering colleges in Rajasthan. Click on a college to visit its official website. For more assistance, contact us at <a href="mailto:help@rajasthanengg.com">help@rajasthanengg.com</a>.</p>
+  </section>
+  <section id="signin" style="display:none; margin:2rem auto; max-width:400px; border-radius:12px; padding:2rem;">
+    <h2>Sign In</h2>
+    <form id="signinForm">
+      <label for="email">Email:</label><br>
+      <input type="email" id="email" name="email" required style="width:100%;margin-bottom:1rem;"><br>
+      <label for="password">Password (min 5 chars):</label><br>
+      <input type="password" id="password" name="password" required minlength="5" style="width:100%;margin-bottom:1rem;"><br>
+      <label for="confirmPassword">Confirm Password:</label><br>
+      <input type="password" id="confirmPassword" name="confirmPassword" required minlength="5" style="width:100%;margin-bottom:1rem;"><br>
+      <button type="submit" style="width:100%;background:#b76e79;color:#fff;padding:0.5rem 0;border:none;border-radius:6px;font-size:1rem;">Sign In</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 All rights reserved | Made by You</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

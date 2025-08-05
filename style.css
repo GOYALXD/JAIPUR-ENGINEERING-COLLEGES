@@ -1,0 +1,1087 @@
+/* --- Mascot and Speech Bubble --- */
+#mascot-container {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  z-index: 2000;
+  display: flex;
+  align-items: flex-end;
+  animation: mascotIn 1.2s cubic-bezier(.4,0,.2,1);
+}
+#mascot-img {
+  width: 90px;
+  height: 90px;
+  background: #fff;
+  border-radius: 50%;
+  border: 3px solid #b76e79;
+  box-shadow: 0 4px 24px rgba(183,110,121,0.18), 0 0 0 6px #fffbe7;
+  padding: 6px;
+  object-fit: contain;
+  animation: mascotBounce 2.5s infinite cubic-bezier(.4,0,.2,1);
+  z-index: 2001;
+}
+#mascot-bubble {
+  background: #fff;
+  color: #222;
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(183,110,121,0.13), 0 2px 12px rgba(0,0,0,0.10);
+  padding: 1.1rem 1.5rem;
+  margin-left: 1.2rem;
+  font-size: 1.13rem;
+  font-family: 'Poppins', 'Montserrat', sans-serif;
+  min-width: 140px;
+  max-width: 280px;
+  position: relative;
+  animation: bubbleIn 1.2s cubic-bezier(.4,0,.2,1);
+  border: 2px solid #b76e79;
+  z-index: 2002;
+}
+#mascot-bubble:after {
+  content: '';
+  position: absolute;
+  left: -18px;
+  bottom: 18px;
+  width: 0;
+  height: 0;
+  border-top: 18px solid transparent;
+  border-bottom: 18px solid transparent;
+  border-right: 18px solid #fff;
+  filter: drop-shadow(0 2px 4px rgba(183,110,121,0.13));
+}
+@keyframes mascotIn {
+  from { opacity: 0; transform: translateY(60px) scale(0.7); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes mascotBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-18px) scale(1.05); }
+}
+@keyframes bubbleIn {
+  from { opacity: 0; transform: scale(0.7); }
+  to { opacity: 1; transform: scale(1); }
+}
+@media (max-width: 700px) {
+  #mascot-container {
+    left: 10px;
+    bottom: 10px;
+  }
+  #mascot-img {
+    width: 60px;
+  }
+  #mascot-bubble {
+    font-size: 0.95rem;
+    padding: 0.7rem 1rem;
+    min-width: 80px;
+    max-width: 160px;
+  }
+  #mascot-bubble:after {
+    left: -12px;
+    bottom: 10px;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-right: 12px solid #fffbe7;
+  }
+}
+/* --- Modern Navbar --- */
+.navbar {
+  background: rgba(255,255,255,0.10);
+  padding: 1.2rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 16px rgba(183,110,121,0.13);
+  border-radius: 0 0 24px 24px;
+  margin-bottom: 2rem;
+  transition: background 0.3s;
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-left: 1rem;
+}
+.nav-toggle .bar {
+  width: 24px;
+  height: 3px;
+  background: #b76e79;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+.menu {
+  display: flex;
+  gap: 2.5rem;
+  margin-right: 2rem;
+  align-items: center;
+  transition: max-height 0.4s cubic-bezier(.4,0,.2,1);
+}
+.menu.collapsible {
+  overflow: hidden;
+  max-height: 1000px;
+}
+.menu.collapsed {
+  max-height: 0;
+  padding: 0;
+  margin: 0;
+}
+.nav-link {
+  text-decoration: none;
+  color: #b76e79;
+  font-weight: 700;
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  padding: 0.5rem 1.2rem;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.7);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.nav-link:hover, .nav-link.active {
+  color: #fff;
+  background: #b76e79;
+  box-shadow: 0 2px 8px rgba(183,110,121,0.15);
+}
+@media (max-width: 900px) {
+  .menu {
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-right: 0;
+    position: absolute;
+    top: 70px;
+    right: 2vw;
+    background: rgba(255,255,255,0.95);
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(183,110,121,0.13);
+    width: 80vw;
+    max-width: 350px;
+    z-index: 1001;
+    padding: 1.5rem 0;
+  }
+  .nav-toggle {
+    display: flex;
+  }
+}
+
+/* --- Hero Section --- */
+.hero-section {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+.hero-content {
+  background: rgba(255,255,255,0.18);
+  border-radius: 18px;
+  padding: 3rem 2rem 2.5rem 2rem;
+  box-shadow: 0 8px 32px rgba(183,110,121,0.13);
+  max-width: 600px;
+  margin: 2rem auto;
+  animation: fadeInUp 1.2s cubic-bezier(.4,0,.2,1);
+}
+.hero-content h2 {
+  font-size: 2.5rem;
+  color: #b76e79;
+  font-family: 'Dancing Script', 'Montserrat', cursive, sans-serif;
+  margin-bottom: 1rem;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 8px #fff;
+  animation: popIn 1.2s cubic-bezier(.4,0,.2,1);
+}
+.hero-content p {
+  font-size: 1.2rem;
+  color: #222;
+  margin-bottom: 2rem;
+  animation: fadeIn 1.8s cubic-bezier(.4,0,.2,1);
+}
+.cta-btn {
+  background: #b76e79;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.8rem 2.2rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(183,110,121,0.15);
+  transition: background 0.2s, transform 0.2s;
+  animation: bounceIn 1.5s cubic-bezier(.4,0,.2,1);
+}
+.cta-btn:hover {
+  background: #a04d5c;
+  transform: scale(1.07);
+}
+.hero-anim {
+  margin-top: 2rem;
+  width: 100px;
+  height: 100px;
+  background: url('https://cdn-icons-png.flaticon.com/512/3135/3135715.png') center/contain no-repeat;
+  opacity: 0.7;
+  animation: floatY 3s infinite ease-in-out;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.7); }
+  80% { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes bounceIn {
+  0% { transform: scale(0.7); }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+
+/* --- Colleges Section --- */
+#colleges-section {
+  margin: 2rem auto 0 auto;
+  max-width: 1200px;
+  padding: 2rem 1rem 4rem 1rem;
+  background: rgba(255,255,255,0.13);
+  border-radius: 18px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+  animation: fadeInUp 1.2s cubic-bezier(.4,0,.2,1);
+}
+.search-main {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto 2rem auto;
+  padding: 0.7rem 1.2rem;
+  border: 1.5px solid #b76e79;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  background: rgba(255,255,255,0.7);
+  color: #b76e79;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+
+/* --- Responsive --- */
+@media (max-width: 600px) {
+  .hero-content {
+    padding: 2rem 0.5rem 1.5rem 0.5rem;
+  }
+  .hero-content h2 {
+    font-size: 1.5rem;
+  }
+  .cta-btn {
+    font-size: 1rem;
+    padding: 0.7rem 1.2rem;
+  }
+  #colleges-section {
+    padding: 1rem 0.2rem 2rem 0.2rem;
+  }
+}
+body {
+  font-family: 'Poppins', 'Montserrat', 'Dancing Script', cursive, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-image: url('rajasthan.jpg');
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
+  /* Add vibrancy to the background image */
+  /* Enhance vibrancy and clarity for a professional look */
+  filter: contrast(1.18) brightness(1.12) saturate(1.25);
+  color: #111;
+  min-height: 100vh;
+  position: relative;
+  padding-bottom: 80px;
+}
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(120deg, rgba(183,110,121,0.10) 0%, rgba(0,0,0,0.18) 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+body > * {
+  position: relative;
+  z-index: 1;
+}
+.navbar {
+  background: rgba(255,255,255,0.07);
+  padding: 1.2rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+}
+.navbar h1 {
+  font-size: 2.5rem;
+  color: #b76e79;
+  font-family: 'Dancing Script', 'Montserrat', cursive, sans-serif;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 8px #fff;
+}
+#searchInput {
+  padding: 0.5rem 1rem;
+  border: 1.5px solid #b76e79;
+  border-radius: 8px;
+  width: 250px;
+  font-size: 1.05rem;
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  margin-left: 1.5rem;
+  background: rgba(255,255,255,0.7);
+  color: #b76e79;
+}
+.college-container {
+  padding: 3rem 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+  margin-bottom: 5rem;
+  background: rgba(255,255,255,0.04);
+  border-radius: 18px;
+}
+.college-card {
+  background: rgba(255,255,255,0.10);
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(183,110,121,0.13);
+  padding: 2rem 2.5rem;
+  min-width: 260px;
+  max-width: 340px;
+  margin: 0.5rem;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+  color: #111;
+  border: 2px solid #b76e79cc;
+}
+.college-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 16px 48px rgba(183,110,121,0.18);
+  background-color: #fff0f0;
+}
+.college-card h3 {
+  margin: 0 0 0.5rem 0;
+  color: #111;
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+.college-card a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.05rem;
+  background: #111;
+  padding: 0.3rem 1rem;
+  border-radius: 6px;
+  display: inline-block;
+  margin-top: 0.7rem;
+  transition: background 0.2s, color 0.2s;
+}
+.college-card a:hover {
+  text-decoration: underline;
+  color: #fff;
+  background: #b76e79;
+}
+section#help {
+  background:rgba(255,255,255,0.10);
+  color: #0a4d0a;
+  border: 2px solid #b76e79;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+  backdrop-filter: blur(2px);
+}
+section#signin {
+  background:rgba(255,255,255,0.10);
+  color: #111;
+  border: 2px solid #b76e79;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+  backdrop-filter: blur(2px);
+}
+.menu {
+  display: flex;
+  gap: 2.5rem;
+  margin-right: 2rem;
+}
+.menu a {
+  text-decoration: none;
+  color: #b76e79;
+  font-weight: 700;
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  padding: 0.5rem 1.2rem;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.7);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.menu a:hover {
+  color: #fff;
+  background: #b76e79;
+  box-shadow: 0 2px 8px rgba(183,110,121,0.15);
+}
+footer {
+  background: rgba(255,60,60,0.10);
+  text-align: center;
+  padding: 1.2rem 0;
+  position: fixed;
+  width: 100%;
+}
+@media (max-width: 600px) {
+  .college-container {
+    flex-direction: column;
+    align-items: center;
+  }
+  .navbar {
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1rem 0.5rem;
+  }
+  .menu {
+    gap: 1rem;
+    margin-right: 0;
+  }
+  .navbar h1 {
+    font-size: 2rem;
+  }
+.navbar h1 {
+  font-size: 2.5rem;
+  color: #b76e79;
+  font-family: 'Dancing Script', 'Montserrat', cursive, sans-serif;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 8px #fff;
+}
+#searchInput {
+  padding: 0.5rem 1rem;
+  border: 1.5px solid #b76e79;
+  border-radius: 8px;
+  width: 250px;
+  font-size: 1.05rem;
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  margin-left: 1.5rem;
+  background: rgba(255,255,255,0.7);
+  color: #b76e79;
+}
+.college-container {
+  padding: 3rem 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+        background: rgba(255,255,255,0.10);
+  border-radius: 18px;
+}
+.college-card {
+        background: transparent;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(183,110,121,0.13);
+  padding: 2rem 2.5rem;
+  min-width: 260px;
+  max-width: 340px;
+  margin: 0.5rem;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+  color: #111;
+  border: 2px solid #b76e79cc;
+}
+.college-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 16px 48px rgba(183,110,121,0.18);
+  background-color: #fff0f0;
+}
+.college-card h3 {
+  margin: 0 0 0.5rem 0;
+  color: #111;
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+.college-card a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.05rem;
+  background: #111;
+  padding: 0.3rem 1rem;
+  border-radius: 6px;
+  display: inline-block;
+  margin-top: 0.7rem;
+  transition: background 0.2s, color 0.2s;
+}
+.college-card a:hover {
+  text-decoration: underline;
+  color: #fff;
+  background: #b76e79;
+}
+section#help {
+        background: transparent;
+  color: #0a4d0a;
+  border: 2px solid #b76e79;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+  backdrop-filter: blur(2px);
+}
+section#signin {
+        background: transparent;
+  color: #111;
+  border: 2px solid #b76e79;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+  backdrop-filter: blur(2px);
+}
+.menu {
+  display: flex;
+  gap: 2.5rem;
+  margin-right: 2rem;
+}
+.menu a {
+  text-decoration: none;
+  color: #b76e79;
+  font-weight: 700;
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  padding: 0.5rem 1.2rem;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.7);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.menu a:hover {
+  color: #fff;
+  background: #b76e79;
+  box-shadow: 0 2px 8px rgba(183,110,121,0.15);
+}
+footer {
+        background: transparent;
+  text-align: center;
+  padding: 1.2rem 0;
+  position: fixed;
+  width: 100%;
+@media (max-width: 600px) {
+  .college-container {
+    flex-direction: column;
+    align-items: center;
+  }
+  .navbar {
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1rem 0.5rem;
+  }
+  .menu {
+    gap: 1rem;
+    margin-right: 0;
+  }
+  .navbar h1 {
+    font-size: 2rem;
+  }
+}
+
+.navbar {
+  background: rgba(255,255,255,0.10);
+  padding: 1.2rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 16px rgba(183,110,121,0.13);
+  border-radius: 0 0 24px 24px;
+  margin-bottom: 2rem;
+}
+.navbar h1 {
+  font-size: 2.5rem;
+  color: #b76e79;
+  font-family: 'Dancing Script', 'Montserrat', cursive, sans-serif;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 8px #fff;
+}
+#searchInput {
+  padding: 0.5rem 1rem;
+  border: 1.5px solid #b76e79;
+  border-radius: 8px;
+  width: 250px;
+  font-size: 1.05rem;
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  margin-left: 1.5rem;
+  background: rgba(255,255,255,0.7);
+  color: #b76e79;
+}
+.college-container {
+  padding: 3rem 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+  margin-bottom: 5rem;
+  background: rgba(255,255,255,0.10);
+  border-radius: 18px;
+}
+.college-card {
+  background: rgba(255,255,255,0.55);
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(183,110,121,0.13);
+  padding: 2rem 2.5rem;
+  min-width: 260px;
+  max-width: 340px;
+  margin: 0.5rem;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+  color: #111;
+  border: 2px solid #b76e79;
+}
+.college-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 16px 48px rgba(183,110,121,0.18);
+  background-color: #fff0f0;
+}
+.college-card h3 {
+  margin: 0 0 0.5rem 0;
+  color: #111;
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+.college-card a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.05rem;
+  background: #111;
+  background: rgba(255,255,255,0.03);
+  border-radius: 6px;
+  display: inline-block;
+  margin-top: 0.7rem;
+  transition: background 0.2s, color 0.2s;
+}
+.college-card a:hover {
+  text-decoration: underline;
+  color: #fff;
+  background: #b76e79;
+}
+section#help {
+  background:rgba(255,255,255,0.13);
+  color: #0a4d0a;
+  border: 2px solid #b76e79;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+  backdrop-filter: blur(2px);
+}
+section#signin {
+  background:rgba(255,255,255,0.13);
+  color: #111;
+  border: 2px solid #b76e79;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+  backdrop-filter: blur(2px);
+}
+.menu {
+  display: flex;
+  gap: 2.5rem;
+  margin-right: 2rem;
+}
+.menu a {
+  text-decoration: none;
+  color: #b76e79;
+  font-weight: 700;
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  padding: 0.5rem 1.2rem;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.7);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.menu a:hover {
+  color: #fff;
+  background: #b76e79;
+  box-shadow: 0 2px 8px rgba(183,110,121,0.15);
+}
+footer {
+  background: rgba(255,60,60,0.10);
+  text-align: center;
+  padding: 1.2rem 0;
+  position: fixed;
+  width: 100%;
+  bottom: 0;
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 1px;
+  color: #fff;
+  border-top: 2px solid #b76e79;
+  box-shadow: 0 -2px 12px rgba(0,0,0,0.10);
+}
+@media (max-width: 600px) {
+  .college-container {
+    flex-direction: column;
+    align-items: center;
+  }
+  .navbar {
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1rem 0.5rem;
+  }
+  .menu {
+    gap: 1rem;
+    margin-right: 0;
+  }
+  .navbar h1 {
+    font-size: 2rem;
+  }
+}
+  bottom: 0;
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 1px;
+  color: #fff;
+  border-top: 2px solid #b76e79;
+  box-shadow: 0 -2px 12px rgba(0,0,0,0.10);
+}
+@media (max-width: 600px) {
+  .college-container {
+    flex-direction: column;
+    align-items: center;
+  }
+  .navbar {
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1rem 0.5rem;
+  }
+  .menu {
+    gap: 1rem;
+    margin-right: 0;
+  }
+  .navbar h1 {
+    font-size: 2rem;
+  }
+}
+
+.navbar {
+  background: rgba(255,255,255,0.10);
+  padding: 1.2rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 16px rgba(183,110,121,0.13);
+  border-radius: 0 0 24px 24px;
+  margin-bottom: 2rem;
+}
+.navbar h1 {
+  font-size: 2.5rem;
+  color: #b76e79;
+  font-family: 'Dancing Script', 'Montserrat', cursive, sans-serif;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 8px #fff;
+}
+#searchInput {
+  padding: 0.5rem 1rem;
+  border: 1.5px solid #b76e79;
+  border-radius: 8px;
+  width: 250px;
+  font-size: 1.05rem;
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  margin-left: 1.5rem;
+  background: rgba(255,255,255,0.7);
+  color: #b76e79;
+}
+.college-container {
+  padding: 3rem 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+  margin-bottom: 5rem;
+  background: rgba(255,255,255,0.10);
+  border-radius: 18px;
+}
+.college-card {
+  background: rgba(255,255,255,0.55);
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(183,110,121,0.13);
+  padding: 2rem 2.5rem;
+  min-width: 260px;
+  max-width: 340px;
+  margin: 0.5rem;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+  color: #111;
+  border: 2px solid #b76e79;
+}
+.college-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 16px 48px rgba(183,110,121,0.18);
+  background-color: #fff0f0;
+}
+.college-card h3 {
+  margin: 0 0 0.5rem 0;
+  color: #111;
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+.college-card a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.05rem;
+  background: #111;
+  background: rgba(255,255,255,0.03);
+  border-radius: 6px;
+  display: inline-block;
+  margin-top: 0.7rem;
+  transition: background 0.2s, color 0.2s;
+}
+.college-card a:hover {
+  text-decoration: underline;
+  color: #fff;
+  background: #b76e79;
+}
+section#help {
+  background:rgba(255,255,255,0.13);
+  color: #0a4d0a;
+  border: 2px solid #b76e79;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+  backdrop-filter: blur(2px);
+}
+section#signin {
+  background:rgba(255,255,255,0.13);
+  color: #111;
+  border: 2px solid #b76e79;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+  backdrop-filter: blur(2px);
+}
+.menu {
+  display: flex;
+  gap: 2.5rem;
+  margin-right: 2rem;
+}
+.menu a {
+  text-decoration: none;
+  color: #b76e79;
+  font-weight: 700;
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  padding: 0.5rem 1.2rem;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.7);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.menu a:hover {
+  color: #fff;
+  background: #b76e79;
+  box-shadow: 0 2px 8px rgba(183,110,121,0.15);
+}
+footer {
+  background: rgba(255,60,60,0.10);
+  text-align: center;
+  padding: 1.2rem 0;
+  position: fixed;
+  width: 100%;
+  bottom: 0;
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 1px;
+  color: #fff;
+  border-top: 2px solid #b76e79;
+  box-shadow: 0 -2px 12px rgba(0,0,0,0.10);
+}
+@media (max-width: 600px) {
+  .college-container {
+    flex-direction: column;
+    align-items: center;
+  }
+  .navbar {
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1rem 0.5rem;
+  }
+  .menu {
+    gap: 1rem;
+    margin-right: 0;
+  }
+  .navbar h1 {
+    font-size: 2rem;
+  }
+}
+
+.navbar {
+  background: rgba(255,255,255,0.30);
+  padding: 1.2rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 16px rgba(183,110,121,0.13);
+  border-radius: 0 0 24px 24px;
+  margin-bottom: 2rem;
+}
+.navbar h1 {
+  font-size: 2.5rem;
+  color: #b76e79;
+  font-family: 'Dancing Script', 'Montserrat', cursive, sans-serif;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 8px #fff;
+}
+#searchInput {
+  padding: 0.5rem 1rem;
+  border: 1.5px solid #b76e79;
+  border-radius: 8px;
+  width: 250px;
+  font-size: 1.05rem;
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  margin-left: 1.5rem;
+  background: rgba(255,255,255,0.7);
+  color: #b76e79;
+}
+.college-container {
+  padding: 3rem 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+  margin-bottom: 5rem;
+  background: rgba(255,255,255,0.10);
+  border-radius: 18px;
+}
+.college-card {
+  background: rgba(255,255,255,0.55);
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(183,110,121,0.13);
+  padding: 2rem 2.5rem;
+  min-width: 260px;
+  max-width: 340px;
+  margin: 0.5rem;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+  color: #111;
+  border: 2px solid #b76e79;
+}
+.college-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 16px 48px rgba(183,110,121,0.18);
+  background-color: #fff0f0;
+}
+.college-card h3 {
+  margin: 0 0 0.5rem 0;
+  color: #111;
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+.college-card a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.05rem;
+  background: #111;
+  background: rgba(255,255,255,0.03);
+  border-radius: 6px;
+  display: inline-block;
+  margin-top: 0.7rem;
+  transition: background 0.2s, color 0.2s;
+}
+.college-card a:hover {
+  text-decoration: underline;
+  color: #fff;
+  background: #b76e79;
+}
+section#help {
+  background:rgba(255,255,255,0.13);
+  color: #0a4d0a;
+  border: 2px solid #b76e79;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+  backdrop-filter: blur(2px);
+}
+section#signin {
+  background:rgba(255,255,255,0.13);
+  color: #111;
+  border: 2px solid #b76e79;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+  backdrop-filter: blur(2px);
+}
+.menu {
+  display: flex;
+  gap: 2.5rem;
+  margin-right: 2rem;
+}
+.menu a {
+  text-decoration: none;
+  color: #b76e79;
+  font-weight: 700;
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  padding: 0.5rem 1.2rem;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.7);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.menu a:hover {
+  color: #fff;
+  background: #b76e79;
+  box-shadow: 0 2px 8px rgba(183,110,121,0.15);
+}
+footer {
+  background: rgba(255,60,60,0.10);
+  text-align: center;
+  padding: 1.2rem 0;
+  position: fixed;
+  width: 100%;
+  bottom: 0;
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 1px;
+  color: #fff;
+  border-top: 2px solid #b76e79;
+  box-shadow: 0 -2px 12px rgba(0,0,0,0.10);
+}
+@media (max-width: 600px) {
+  .college-container {
+    flex-direction: column;
+    align-items: center;
+  }
+  .navbar {
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1rem 0.5rem;
+  }
+  .menu {
+    gap: 1rem;
+    margin-right: 0;
+  }
+  .navbar h1 {
+    font-size: 2rem;
+  }
+}
